@@ -4,27 +4,11 @@
  *******************************************************************************
  */
 
-#include <Arduino.h>
+#include <main.hpp>
+#include <commands.hpp>
+#include <lora.hpp>
 
-#include "credentials.hpp"
-
-#define SERIAL_RX_PIN 16
-#define SERIAL_TX_PIN 17
-
-void sendMessage(uint8_t confirm, uint8_t nbtrials, size_t length, String data);
-void writeCommand(String command);
-
-void startJoin();
-void configOTTA(String deviceEUI, String appEUI, String appKey, String uploadDownloadMode);
-void setClass(String mode);
-void setRxWindow(String frequency);
-void setFrequencyMask(String mask);
-
-String receiveMessage();
-String waitForMessage(unsigned long time);
-
-auto LoRaSerial = Serial2;
-auto DebugSerial = Serial;
+#define DebugSerial Serial
 
 String encodeHexTTNMessage(String message)
 {
@@ -157,66 +141,4 @@ void loop()
   DebugSerial.println("-----------------------------\n\n");
 
   delay(30000);
-}
-
-void writeCommand(String command)
-{
-  LoRaSerial.print(command + "\r\n");
-  delay(100);
-}
-
-void configOTTA(String deviceEUI, String appEUI, String appKey, String uploadDownloadMode)
-{
-  writeCommand("AT+CJOINMODE=0");
-  writeCommand("AT+CDEVEUI=" + deviceEUI);
-  writeCommand("AT+CAPPEUI=" + appEUI);
-  writeCommand("AT+CAPPKEY=" + appKey);
-  writeCommand("AT+CULDLMODE=" + uploadDownloadMode);
-}
-
-String waitForMessage(unsigned long timeout)
-{
-  String response;
-
-  auto startTime = millis();
-  while (LoRaSerial.available() || (millis() - startTime) < timeout)
-  {
-    response += LoRaSerial.readString();
-  }
-
-  return response;
-}
-
-void sendMessage(uint8_t confirm, uint8_t nbtrials, size_t length, String data)
-{
-  char *command;
-  sprintf(command, "AT+DTRX=%d,%d,%d,%s", confirm, nbtrials, length, data);
-  writeCommand(command);
-}
-
-String receiveMessage()
-{
-  writeCommand("AT+DRX?");
-
-  return waitForMessage(500);
-}
-
-void setClass(String mode)
-{
-  writeCommand("AT+CCLASS=" + mode);
-}
-
-void setRxWindow(String frequency)
-{
-  writeCommand("AT+CRXP=0,0," + frequency);
-}
-
-void setFrequencyMask(String mask)
-{
-  writeCommand("AT+CFREQBANDMASK=" + mask);
-}
-
-void startJoin()
-{
-  writeCommand("AT+CJOIN=1,0,10,8");
 }

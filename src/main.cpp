@@ -1,118 +1,87 @@
-/*******************************************************************************
- * Copyright (c) 2024  Rolf Brunk & Holger Martin für Digitz, TTN und OSM
- * gestestet mit TTGO LoRa32-OLED + E78 868LN22S LoRa Modul
- *******************************************************************************
- */
-
-#include <main.hpp>
-#include <commands.hpp>
-#include <lora.hpp>
-
-#define DebugSerial Serial
-
-String encodeHexTTNMessage(String message)
-{
-  String hexValue = "";
-  char buffer[3];
-
-  for (auto &&character : message)
-  {
-    snprintf(buffer, sizeof(buffer), "%02X", static_cast<unsigned int>(static_cast<uint8_t>(character)));
-    hexValue += String(buffer);
-  }
-
-  return hexValue;
-}
+#include "main.hpp"
 
 void setup()
 {
   delay(2000);
 
   DebugSerial.begin(9600);
-  DebugSerial.println("DebugSerial start...");
+  DebugSerial.println("DebugSerial begin...");
 
-  LoRaSerial.begin(9600, SERIAL_8N1, SERIAL_RX_PIN, SERIAL_TX_PIN);
-  DebugSerial.println("LoRaSerial start...");
+  bool rtcSuccess = rtc.begin();
+  DebugSerial.println("RTC begin... " + String(rtcSuccess ? "SUCCESS" : "ERROR"));
 
-  writeCommand("AT+ILOGLVL=5");
-  writeCommand("AT+CSAVE");
-  writeCommand("AT+IREBOOT=0");
+  bool valveSuccess = valve.begin();
+  DebugSerial.println("Valve begin... " + String(valveSuccess ? "SUCCESS" : "ERROR"));
 
-  delay(5000);
+  bool adcSuccess = adc.begin();
+  DebugSerial.println("ADC begin... " + String(adcSuccess ? "SUCCESS" : "ERROR"));
 
-  configOTTA(DEV_EUI, JOIN_EUI, APP_KEY, "2");
+  loRaWAN.begin();
+  DebugSerial.println("LoRaWAN begin...");
 
-  auto response = waitForMessage(1000);
-  DebugSerial.println(response);
+  loRaWAN.configOTAA(DEV_EUI, JOIN_EUI, APP_KEY, "2");
+  loRaWAN.setClass("2");
+  loRaWAN.setWorkMode("2");
 
-  setClass("2");
-  writeCommand("AT+CWORKMODE=2");
-  setRxWindow("869525000"); // LoRaWAN868
-  setFrequencyMask("0001");
+  loRaWAN.setRxWindow("869525000"); // LoRaWAN868
+  loRaWAN.setFrequencyMask("0001");
 
-  response = waitForMessage(1000);
-  DebugSerial.println(response);
+  loRaWAN.startJoin();
 
-  startJoin();
-  DebugSerial.print("Joining");
+  DebugSerial.print("LoRaWAN joining...");
 
-  while (1)
+  bool joined = false;
+  do
   {
-    response = waitForMessage(1000);
+    String response = loRaWAN.waitForMessage(1000);
     DebugSerial.print(".");
 
     if (response.indexOf("+CJOIN:") != -1)
     {
-      DebugSerial.println(" Join SUCCESSFUL.\n");
+      DebugSerial.println(" SUCCESS!");
 
-      break;
+      joined = true;
     }
     else if (response.indexOf("ERROR") != -1)
     {
-      DebugSerial.println(" Join ERROR.\n");
+      DebugSerial.println(" ERROR:");
+      DebugSerial.println(response);
 
       ESP.restart();
     }
-  }
+  } while (!joined);
 
-  DebugSerial.println("Setup complete, starting loop...");
-
-  delay(1000);
+  DebugSerial.println("Setup complete, starting loop...\n\n");
 }
 
 void loop()
 {
-  uint16_t temperature = 21; // ºC
-  uint8_t humidity = 45;     // %
-  uint16_t pressure = 1022;  // hPa
+  DebugSerial.println("=========" + rtc.currentDateFormatted() + " - " + rtc.currentTimeFormatted() + "=========");
 
-  auto message = String();
-  message += highByte(temperature);
-  message += lowByte(temperature);
-  message += highByte(pressure);
-  message += lowByte(pressure);
-  message += humidity;
-  auto encodedMessage = encodeHexTTNMessage(message);
+  uint8_t temperature = rtc.getTemperature();
+  uint8_t moisture = ttnEncoder.encodeMoisturePercentage(adc.readMoisture());
+  uint16_t flow = adc.readFlow();
 
-  DebugSerial.println("---------- SENDING ----------");
+  String data = ttnEncoder.encodeSensorData(temperature, moisture, flow);
+  String message = ttnEncoder.encodeHexTTNMessage(data);
 
   DebugSerial.printf("Temperature: %dºC\n", temperature);
-  DebugSerial.printf("Humidity: %d%%\n", humidity);
-  DebugSerial.printf("Pressure: %dhPa\n\n", pressure);
+  DebugSerial.printf("Moisture: %d%%\n", moisture);
+  DebugSerial.printf("Water Flow: %d??\n\n", flow);
 
-  DebugSerial.println("Encoded message: " + encodedMessage);
-  DebugSerial.println("-----------------------------\n\n");
+  DebugSerial.println("Sending encoded message: " + message);
 
-  sendMessage(1, 15, message.length(), encodedMessage);
+  loRaWAN.sendMessage(true, 15, message.length(), message);
 
+  DebugSerial.println("\nWaiting for response...");
   String response;
-  while (true)
+  do
   {
-    response = receiveMessage();
+    response = loRaWAN.waitForMessage(1000);
 
-    DebugSerial.println("--------- RECEIVING ---------");
-    DebugSerial.println(response + "\n");
+    DebugSerial.println(response);
 
+    // FIXME: listen for the actual responses we are waiting for
     if (response.indexOf("OK") != -1)
     {
       DebugSerial.println("==> Response OK\n");
@@ -123,22 +92,7 @@ void loop()
       DebugSerial.println("==> Response Error\n");
       break;
     }
-  }
+  } while (response == "");
 
-  auto i = -1;
-  if ((i = response.indexOf("rssi =")) != -1)
-  {
-    String rssi = response.substring(i + 7, i + 22);
-    DebugSerial.printf("\nReceived LinkCheck, RSSI = %s\n", rssi);
-  }
-
-  if ((i = response.indexOf("index")) != -1)
-  {
-    String index = response.substring(i + 5, i + 9);
-    DebugSerial.printf("Index: %s\n", i);
-  }
-
-  DebugSerial.println("-----------------------------\n\n");
-
-  delay(30000);
+  delay(10000);
 }

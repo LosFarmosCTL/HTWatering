@@ -77,20 +77,15 @@ void loop()
   String response;
   do
   {
-    response = loRaWAN.waitForMessage(1000);
-
-    DebugSerial.println(response);
-
-    // FIXME: listen for the actual responses we are waiting for
-    if (response.indexOf("OK") != -1)
+    try
     {
-      DebugSerial.println("==> Response OK\n");
-      break;
+      response = loRaWAN.waitForResponse();
+
+      DebugSerial.println(response);
     }
-    else if (response.indexOf("ERR") != -1)
+    catch (String e)
     {
-      DebugSerial.println("==> Response Error\n");
-      break;
+      DebugSerial.println("==> Error while receiving response");
     }
   } while (response == "");
 

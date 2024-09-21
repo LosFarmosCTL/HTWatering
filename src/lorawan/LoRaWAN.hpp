@@ -12,6 +12,7 @@ public:
 
   void sendMessage(bool confirm, unsigned char maxRetries, unsigned int length, String data);
   String waitForMessage(unsigned long time);
+  String waitForResponse();
 
   void configOTAA(String deviceEUI, String appEUI, String appKey, String uploadDownloadMode);
 

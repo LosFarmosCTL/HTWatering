@@ -30,6 +30,27 @@ String LoRaWAN::waitForMessage(unsigned long timeout)
   return response;
 }
 
+String LoRaWAN::waitForResponse()
+{
+  String response;
+  while (response == "")
+  {
+    String received = LoRaSerial.readString();
+
+    int index = received.indexOf("OK+RECV:");
+    if (index != -1)
+    {
+      response = received.substring(index + 8);
+    }
+
+    if(received.indexOf("ERR") != -1) {
+      throw "Error while receiving response";
+    }
+  }
+
+  return response;
+}
+
 void LoRaWAN::configOTAA(String deviceEUI, String appEUI, String appKey, String uploadDownloadMode)
 {
   writeCommand("AT+CJOINMODE=0");

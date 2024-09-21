@@ -3,10 +3,10 @@
 String TTNEncoder::encodeSensorData(uint8_t temperature, uint8_t moisturePercentage, uint16_t flow)
 {
   String message;
-  message += temperature;
-  message += moisturePercentage;
-  message += highByte(flow);
-  message += lowByte(flow);
+  message += (char)temperature;
+  message += (char)moisturePercentage;
+  message += (char)highByte(flow);
+  message += (char)lowByte(flow);
 
   return message;
 }

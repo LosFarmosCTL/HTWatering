@@ -37,13 +37,21 @@ String LoRaWAN::waitForResponse()
   {
     String received = LoRaSerial.readString();
 
-    int index = received.indexOf("OK+RECV:");
+    int index = received.indexOf("OK+RECV:02,");
     if (index != -1)
     {
-      response = received.substring(index + 8);
+      response = received.substring(index + 11);
+
+      // remove additional lines
+      int end = response.indexOf("\r\n");
+      if (end != -1)
+      {
+        response = response.substring(0, end);
+      }
     }
 
-    if(received.indexOf("ERR") != -1) {
+    if (received.indexOf("ERR") != -1)
+    {
       throw "Error while receiving response";
     }
   }

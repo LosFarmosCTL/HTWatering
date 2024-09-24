@@ -81,6 +81,27 @@ void loop()
     {
       response = loRaWAN.waitForResponse();
 
+      bool downlinkReceived = ttnEncoder.decodeHexByte(response.substring(0, 2)) != 0;
+      if (downlinkReceived)
+      {
+        long length = ttnEncoder.decodeHexByte(response.substring(3, 5));
+        String data = response.substring(6, 6 + length * 2);
+
+        byte message[length];
+        ttnEncoder.decodeHexTTNResponse(data, message);
+
+        if (message[1] != 0)
+        {
+          DebugSerial.println("Open valve...");
+          valve.open();
+        }
+        else
+        {
+          DebugSerial.println("Close valve...");
+          valve.close();
+        }
+      }
+
       DebugSerial.println(response);
     }
     catch (String e)

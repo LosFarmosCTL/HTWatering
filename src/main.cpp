@@ -56,7 +56,7 @@ void setup()
 
 void loop()
 {
-  DebugSerial.println("=========" + rtc.currentDateFormatted() + " - " + rtc.currentTimeFormatted() + "=========");
+  DebugSerial.println("\n\n=========" + rtc.currentDateFormatted() + " - " + rtc.currentTimeFormatted() + "=========");
 
   uint8_t temperature = rtc.getTemperature();
   uint8_t moisture = ttnEncoder.encodeMoisturePercentage(adc.readMoisture());
@@ -81,28 +81,30 @@ void loop()
     {
       response = loRaWAN.waitForResponse();
 
-      bool downlinkReceived = ttnEncoder.decodeHexByte(response.substring(0, 2)) != 0;
-      if (downlinkReceived)
+      DownlinkMessage downlinkMessage = ttnEncoder.decodeDownlinkMessage(response);
+      if (downlinkMessage.type == None)
       {
-        long length = ttnEncoder.decodeHexByte(response.substring(3, 5));
-        String data = response.substring(6, 6 + length * 2);
+        DebugSerial.println("==> Sent message, no downlink received");
+      }
+      else
+      {
+        DebugSerial.print("Downlink message received... ");
 
-        byte message[length];
-        ttnEncoder.decodeHexTTNResponse(data, message);
-
-        if (message[1] != 0)
+        switch (downlinkMessage.type)
         {
-          DebugSerial.println("Open valve...");
+        case OpenValve:
+          DebugSerial.println("==> Open Valve");
           valve.open();
-        }
-        else
-        {
-          DebugSerial.println("Close valve...");
+          break;
+        case CloseValve:
+          DebugSerial.println("==> Close Valve");
           valve.close();
+          break;
+        case Unknown:
+          DebugSerial.println("==> Unknown message");
+          break;
         }
       }
-
-      DebugSerial.println(response);
     }
     catch (String e)
     {

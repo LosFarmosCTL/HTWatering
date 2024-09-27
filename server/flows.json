@@ -1,0 +1,1088 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "fa2f37ae2eecef70",
+        "type": "tab",
+        "label": "LT-22222-L-TTNV3-MQTT-down",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "cb48f747f5643892",
+        "type": "tls-config",
+        "name": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "5ec3c70ac6ac2fda",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "eu1.cloud.thethings.network",
+        "port": "8883",
+        "tls": "cb48f747f5643892",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "bf5f7efdbd2db9ee",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3897e76ea06233e7",
+        "type": "mqtt-broker",
+        "d": true,
+        "name": "downlink ttn",
+        "broker": "eu1.cloud.thethings.network",
+        "port": "8883",
+        "tls": "cb48f747f5643892",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "91c9b010c3e42767",
+        "type": "mqtt-broker",
+        "name": "TTN下发测试",
+        "broker": "eu1.cloud.thethings.network",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "127defd6.1be63",
+        "type": "mqtt-broker",
+        "name": "TTNServer",
+        "broker": "eu.thethings.network",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b2790c98d7f6f1a5",
+        "type": "ui_tab",
+        "name": "Moisture Sensor",
+        "icon": "dashboard",
+        "disabled": true,
+        "hidden": true
+    },
+    {
+        "id": "0c84af2da41a0097",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#31d728",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "Copperplate,Copperplate Gothic Light,fantasy",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "reset": false
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "Copperplate,Copperplate Gothic Light,fantasy"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "8886a4a89d8343be",
+        "type": "ui_group",
+        "name": "Buttons",
+        "tab": "cd8fdf7a2ef7586b",
+        "order": 1,
+        "disp": false,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c5d7777465d71a15",
+        "type": "ui_group",
+        "name": "Group 2",
+        "tab": "b2790c98d7f6f1a5",
+        "order": 2,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "9c13507fbfb0afa0",
+        "type": "ui_tab",
+        "name": "Temperature over Time",
+        "icon": "dashboard",
+        "disabled": true,
+        "hidden": true
+    },
+    {
+        "id": "8d798be66ae8766e",
+        "type": "ui_group",
+        "name": "Temperature Group",
+        "tab": "f7dfcc802fb5cfaa",
+        "order": 1,
+        "disp": false,
+        "width": 5,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "788def5cd039c4d9",
+        "type": "ui_tab",
+        "name": "Pressure Gauge",
+        "icon": "dashboard",
+        "disabled": true,
+        "hidden": true
+    },
+    {
+        "id": "ed8f048a75e2112f",
+        "type": "ui_group",
+        "name": "Pressure Gauge Group",
+        "tab": "f7dfcc802fb5cfaa",
+        "order": 1,
+        "disp": false,
+        "width": 5,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "f7dfcc802fb5cfaa",
+        "type": "ui_tab",
+        "name": "General Stats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "cd8fdf7a2ef7586b",
+        "type": "ui_tab",
+        "name": "Commands",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "4f7b5d3ddedeeafa",
+        "type": "ui_group",
+        "name": "flow rate over time",
+        "tab": "f7dfcc802fb5cfaa",
+        "order": 3,
+        "disp": false,
+        "width": "5",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "4d325da2b62bb08b",
+        "type": "ui_group",
+        "name": "Commands",
+        "tab": "f7dfcc802fb5cfaa",
+        "order": 4,
+        "disp": false,
+        "width": 3,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "40e282b534799008",
+        "type": "ui_group",
+        "d": true,
+        "name": "Buffer",
+        "tab": "f7dfcc802fb5cfaa",
+        "order": 5,
+        "disp": false,
+        "width": "1",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6c1158d72cb7adcc",
+        "type": "ui_group",
+        "name": "Group 2",
+        "tab": "b2790c98d7f6f1a5",
+        "order": 2,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "02405a96c426a564",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "Complete Message",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 550,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "fc8ddea0e9358284",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "Payload",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 620,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "4be18687ac90e703",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "TTN MQTT Uplink",
+        "topic": "v3/htw-urban-gardening@ttn/devices/oled-thing/up",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "5ec3c70ac6ac2fda",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 180,
+        "wires": [
+            [
+                "02405a96c426a564",
+                "fc8ddea0e9358284",
+                "619b3052c6f12f03"
+            ]
+        ]
+    },
+    {
+        "id": "9568ed660a7db10a",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "TTN MQTT Downlink",
+        "topic": "v3/htw-urban-gardening@ttn/devices/oled-thing/down/push",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5ec3c70ac6ac2fda",
+        "x": 920,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "2b195648cd6e0c1a",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "msg ",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[0,42,255,0]",
+        "payloadType": "bin",
+        "x": 110,
+        "y": 1000,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c14f3eda9a25ec2d",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 880,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "96e76736ae14198d",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "payload encoder",
+        "func": "return {\n  \"payload\": {\n    \"downlinks\": [{\n      \"f_port\": 15,\n      \"frm_payload\": msg.payload.toString(\"base64\"),\n      \"priority\": \"NORMAL\"\n    }]\n  }\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 540,
+        "wires": [
+            [
+                "9568ed660a7db10a",
+                "c14f3eda9a25ec2d"
+            ]
+        ]
+    },
+    {
+        "id": "9623a14d0ba4f376",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "8d798be66ae8766e",
+        "order": 1,
+        "width": 5,
+        "height": 4,
+        "label": "Moisture over Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": true,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1310,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "765aa2843053c9b7",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "payload extractor",
+        "func": "return msg.payload.uplink_message.decoded_payload",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 260,
+        "wires": [
+            [
+                "d1eb9081ad4b8d25",
+                "7aabbe7822eb233f",
+                "de182705d004ad76",
+                "734a9869bad4e295"
+            ]
+        ]
+    },
+    {
+        "id": "619b3052c6f12f03",
+        "type": "rbe",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 530,
+        "y": 220,
+        "wires": [
+            [
+                "765aa2843053c9b7"
+            ]
+        ]
+    },
+    {
+        "id": "d1eb9081ad4b8d25",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "payload extracted",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1090,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "7aabbe7822eb233f",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": " flow rate extractor",
+        "func": "msg.payload = msg[\"66548e7c96a68300080d14f9\"]\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 200,
+        "wires": [
+            [
+                "209ae9d3f5273b2b"
+            ]
+        ]
+    },
+    {
+        "id": "de182705d004ad76",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "temperature extractor",
+        "func": "msg.payload = msg[\"665486dd96a6830008ff9402\"]\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 280,
+        "wires": [
+            [
+                "bbd3e46c804dfa88"
+            ]
+        ]
+    },
+    {
+        "id": "734a9869bad4e295",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "moisutre extractor",
+        "func": "msg.payload = msg[\"66548f5096a68300080e90c5\"]\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 360,
+        "wires": [
+            [
+                "9623a14d0ba4f376"
+            ]
+        ]
+    },
+    {
+        "id": "bbd3e46c804dfa88",
+        "type": "ui_chart",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "ed8f048a75e2112f",
+        "order": 1,
+        "width": 5,
+        "height": 4,
+        "label": "Temp over Time",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "-10",
+        "ymax": "50",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "86400",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": true,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1360,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "209ae9d3f5273b2b",
+        "type": "ui_gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "group": "4f7b5d3ddedeeafa",
+        "order": 1,
+        "width": 5,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Water Flow",
+        "label": "Liters/minute",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "2000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": true,
+        "className": "",
+        "x": 1330,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "d07cc25b18299432",
+        "type": "ui_slider",
+        "z": "f6f2187d.f17ca8",
+        "d": true,
+        "name": "",
+        "label": "Target Moisture",
+        "tooltip": "",
+        "group": "4d325da2b62bb08b",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "100",
+        "step": 1,
+        "className": "",
+        "x": 100,
+        "y": 1060,
+        "wires": [
+            [
+                "1d1e09ece0b60e2b"
+            ]
+        ]
+    },
+    {
+        "id": "a63981acf6f23c8b",
+        "type": "ui_switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "label": "Valve ",
+        "tooltip": "",
+        "group": "4d325da2b62bb08b",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 90,
+        "y": 400,
+        "wires": [
+            [
+                "b4ab6811893cf09d"
+            ]
+        ]
+    },
+    {
+        "id": "b4ab6811893cf09d",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "valve switcher",
+        "func": "if (msg.payload == true){\n    msg.payload = Buffer.from([0,255])\n\n}else{\n    msg.payload = Buffer.from([0,0])\n}\nmsg.topic = \"\"\nreturn msg",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 400,
+        "wires": [
+            [
+                "96e76736ae14198d"
+            ]
+        ]
+    },
+    {
+        "id": "1d1e09ece0b60e2b",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "target moisture encoder",
+        "func": "msg.payload = Buffer.from([1,msg.payload])\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1120,
+        "wires": [
+            [
+                "824284910ddcd8c6"
+            ]
+        ]
+    },
+    {
+        "id": "824284910ddcd8c6",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 177",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 690,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "3436367ccf92f0ef",
+        "type": "function",
+        "z": "fa2f37ae2eecef70",
+        "name": "function 25",
+        "func": "if(msg.payload==true){\n    msg.payload = {\n    \"downlinks\": [{\n    \"f_port\": 15,\n    \"frm_payload\": \"AwAB\",\n    \"priority\": \"NORMAL\",\n    //\"confirmed\": true\n  }]\n}\n    return msg\n}\nelse{\n    msg.payload = {\n        \"downlinks\": [{\n        \"f_port\": 15,\n        \"frm_payload\": \"AwAA\",\n        \"priority\": \"NORMAL\",\n        //\"confirmed\": true\n        }]\n    }\n    return msg\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 400,
+        "wires": [
+            [
+                "ca29deb958c0c396"
+            ]
+        ]
+    },
+    {
+        "id": "ca29deb958c0c396",
+        "type": "debug",
+        "z": "fa2f37ae2eecef70",
+        "name": "debug 173",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "d8384fc0e09ae0d4",
+        "type": "base64",
+        "z": "fa2f37ae2eecef70",
+        "name": "",
+        "action": "",
+        "property": "payload",
+        "x": 880,
+        "y": 260,
+        "wires": [
+            [
+                "d24a1bda81042338"
+            ]
+        ]
+    },
+    {
+        "id": "3528456851d3af2e",
+        "type": "function",
+        "z": "fa2f37ae2eecef70",
+        "name": "function 26",
+        "func": "var s = msg.payload\nvar reg = /.{2}/g;\nvar rs = s.match(reg);\nrs.push(s.substring(rs.join('').length))\nrs.pop()\nvar data = []\nfor (var i=0;i<rs.length;i++){\n    let number = parseInt('0x'+rs[i])\n    data.push(number)\n}\nmsg.payload = Buffer.from(data)\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 260,
+        "wires": [
+            [
+                "d8384fc0e09ae0d4"
+            ]
+        ]
+    },
+    {
+        "id": "c024eb88bf950914",
+        "type": "inject",
+        "z": "fa2f37ae2eecef70",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "030001",
+        "payloadType": "str",
+        "x": 410,
+        "y": 260,
+        "wires": [
+            [
+                "3528456851d3af2e"
+            ]
+        ]
+    },
+    {
+        "id": "d24a1bda81042338",
+        "type": "debug",
+        "z": "fa2f37ae2eecef70",
+        "name": "debug 175",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1090,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "9241ad0a1a5f4a1d",
+        "type": "function",
+        "z": "fa2f37ae2eecef70",
+        "name": "function 27",
+        "func": "if(msg.payload==true){\n    msg.payload = {\n    \"downlinks\": [{\n    \"f_port\": 15,\n    \"frm_payload\": \"AgEBAA==\",\n    \"priority\": \"NORMAL\",\n    //\"confirmed\": true\n  }]\n}\n    return msg\n}\nelse{\n    msg.payload = {\n        \"downlinks\": [{\n        \"f_port\": 15,\n        \"frm_payload\": \"AgAAAA==\",\n        \"priority\": \"NORMAL\",\n        //\"confirmed\": true\n        }]\n    }\n    return msg\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 560,
+        "wires": [
+            [
+                "07ccbe7758a0d014"
+            ]
+        ]
+    },
+    {
+        "id": "07ccbe7758a0d014",
+        "type": "debug",
+        "z": "fa2f37ae2eecef70",
+        "name": "debug 176",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "96607801969eeb53",
+        "type": "comment",
+        "z": "fa2f37ae2eecef70",
+        "name": "Convert hexadecimal string to base64",
+        "info": "",
+        "x": 750,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "1bcc0d32e96ad8bf",
+        "type": "comment",
+        "z": "fa2f37ae2eecef70",
+        "name": "Modifying the value of base64 can send all downstream instructions",
+        "info": "",
+        "x": 680,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "4e2eb12f78586518",
+        "type": "comment",
+        "z": "fa2f37ae2eecef70",
+        "name": "MQTT downlink topic for TTN",
+        "info": "",
+        "x": 1060,
+        "y": 460,
+        "wires": []
+    }
+]

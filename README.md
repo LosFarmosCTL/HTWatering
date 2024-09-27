@@ -15,3 +15,11 @@ Nach dem Klonen einmal `git submodule update --init --recursive` ausführen.
 pio run
 pio run -t upload
 ```
+
+## Node-RED / TTN
+
+`server/flows.json` in Node-RED importieren und die MQTT-Zugangsdaten im Broker eintragen.
+Bei einem anderen Gerät die Topics für Up- und Downlink anpassen.
+
+Die Payload-Formatter für TTN liegen ebenfalls unter `server/`.
+In `uplinkFormatter.js` stehen noch die openSenseMap-IDs unserer Sensoren.

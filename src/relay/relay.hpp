@@ -2,14 +2,15 @@
 
 #define VALVE_PIN P0
 
-class Valve
+class Relay
 {
 private:
   PCF8574 pcf8574 = PCF8574(0x23);
 
 public:
   bool begin();
-  void open();
-  void close();
-  bool isOpen();
+
+  void openValve();
+  void closeValve();
+  bool isValveOpen();
 };

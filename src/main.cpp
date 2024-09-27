@@ -10,8 +10,8 @@ void setup()
   bool rtcSuccess = rtc.begin();
   DebugSerial.println("RTC begin... " + String(rtcSuccess ? "SUCCESS" : "ERROR"));
 
-  bool valveSuccess = valve.begin();
-  DebugSerial.println("Valve begin... " + String(valveSuccess ? "SUCCESS" : "ERROR"));
+  bool relaySuccess = relay.begin();
+  DebugSerial.println("Relay begin... " + String(relaySuccess ? "SUCCESS" : "ERROR"));
 
   bool adcSuccess = adc.begin();
   DebugSerial.println("ADC begin... " + String(adcSuccess ? "SUCCESS" : "ERROR"));
@@ -94,11 +94,11 @@ void loop()
         {
         case OpenValve:
           DebugSerial.println("==> Open Valve");
-          valve.open();
+          relay.openValve();
           break;
         case CloseValve:
           DebugSerial.println("==> Close Valve");
-          valve.close();
+          relay.closeValve();
           break;
         case Unknown:
           DebugSerial.println("==> Unknown message");

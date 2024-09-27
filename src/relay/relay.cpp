@@ -1,6 +1,6 @@
-#include "valve.hpp"
+#include "relay.hpp"
 
-bool Valve::begin()
+bool Relay::begin()
 {
   pcf8574.pinMode(P0, OUTPUT, HIGH);
   pcf8574.pinMode(P1, OUTPUT, HIGH);
@@ -14,17 +14,17 @@ bool Valve::begin()
   return pcf8574.begin();
 }
 
-void Valve::open()
+void Relay::openValve()
 {
   pcf8574.digitalWrite(VALVE_PIN, LOW);
 }
 
-void Valve::close()
+void Relay::closeValve()
 {
   pcf8574.digitalWrite(VALVE_PIN, HIGH);
 }
 
-bool Valve::isOpen()
+bool Relay::isValveOpen()
 {
   return pcf8574.digitalRead(VALVE_PIN) == LOW;
 }

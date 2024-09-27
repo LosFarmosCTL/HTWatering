@@ -3,7 +3,7 @@
 #include "clock/RTC.hpp"
 #include "lorawan/LoRaWAN.hpp"
 #include "lorawan/TTNEncoder.hpp"
-#include "valve/valve.hpp"
+#include "relay/relay.hpp"
 #include "sensors/adc.hpp"
 
 #include "credentials.hpp"
@@ -14,5 +14,5 @@ LoRaWAN loRaWAN;
 TTNEncoder ttnEncoder;
 
 RTC rtc;
-Valve valve;
+Relay relay;
 ADC adc;
